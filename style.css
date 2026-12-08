@@ -5,10 +5,11 @@
 body {
     font-family: "Karla", sans-serif;
     margin: 0;
+    color: #24212a;
 }
 
 main {
-    padding: 36px;
+    padding: 36px 24px;
 }
 
 .header {
@@ -28,11 +29,19 @@ main {
 .header--title {
     font-size: 1.25rem;
     margin-right: auto;
+    margin-top: 0;
+    margin-bottom: 0;
 }
 
 .header--project {
     font-size: 0.75rem;
     font-weight: 500;
+    margin: 0;
+}
+
+.generator {
+    max-width: 650px;
+    margin: 0 auto;
 }
 
 .form {
@@ -47,6 +56,7 @@ main {
     border-radius: 5px;
     border: 1px solid #D5D4D8;
     text-indent: 5px;
+    min-width: 0;
 }
 
 .form--button {
@@ -57,14 +67,32 @@ main {
     color: white;
     border: none;
     cursor: pointer;
+    font-weight: 700;
+    transition: opacity 150ms ease;
+}
+
+.form--button:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.form--button:focus-visible,
+.retry--button:focus-visible,
+.form--input:focus-visible {
+    outline: 3px solid #672280;
+    outline-offset: 2px;
 }
 
 .meme {
     position: relative;
+    margin-top: 24px;
 }
 
 .meme--image {
     max-width: 100%;
+    width: 100%;
+    height: auto;
+    display: block;
     border-radius: 3px;
 }
 
@@ -77,10 +105,12 @@ main {
     margin: 15px 0;
     padding: 0 5px;
     font-family: impact, sans-serif;
-    font-size: 2em;
+    font-size: clamp(1.5rem, 6vw, 2.5rem);
     text-transform: uppercase;
     color: white;
     letter-spacing: 1px;
+    overflow-wrap: anywhere;
+    pointer-events: none;
     text-shadow:
         2px 2px 0 #000,
         -2px -2px 0 #000,
@@ -99,4 +129,53 @@ main {
 
 .top {
     top: 0;
+}
+
+.status {
+    margin: 16px 0;
+    text-align: center;
+}
+
+.error {
+    margin: 16px 0;
+    padding: 12px 16px;
+    border: 1px solid #b42318;
+    border-radius: 5px;
+    color: #7a271a;
+    background: #fef3f2;
+}
+
+.error p {
+    margin: 0 0 8px;
+}
+
+.retry--button {
+    border: 0;
+    padding: 4px 0;
+    background: none;
+    color: #672280;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+@media (max-width: 520px) {
+    main {
+        padding: 24px 16px;
+    }
+
+    .header {
+        padding: 16px;
+    }
+
+    .header--project {
+        max-width: 90px;
+        text-align: right;
+    }
+
+    .form {
+        grid-template-columns: 1fr;
+        grid-template-rows: 40px 40px 40px;
+    }
 }
