@@ -1,28 +1,32 @@
-# cw73rRud
+# Meme Generator
 
-Quick start:
+A small React app for creating captioned memes from Imgflip templates.
 
+## Requirements
+
+- Node.js and npm
+- An internet connection to load the Imgflip template catalog
+
+## Getting started
+
+Install the dependencies and build the app bundle:
+
+```sh
+npm install
+npm run build
 ```
-$ yarn # npm install
-$ yarn build # npm run build
-````
 
-## Development
+Serve the repository root with a local static web server (for example,
+`npx http-server .`), then open the address it provides. The generated JavaScript
+bundle is written to `dist/index.pack.js`.
 
-Run Webpack in watch-mode to continually compile the JavaScript as you work:
+To rebuild automatically while editing:
 
+```sh
+npm run watch
 ```
-$ yarn watch # npm run watch
-```
 
-## About Scrimba
+## Data source
 
-At Scrimba our goal is to create the best possible coding school at the cost of a gym membership! 💜
-If we succeed with this, it will give anyone who wants to become a software developer a realistic shot at succeeding, regardless of where they live and the size of their wallets 🎉
-The Frontend Developer Career Path aims to teach you everything you need to become a Junior Developer, or you could take a deep-dive with one of our advanced courses 🚀
-
-- [Our courses](https://scrimba.com/allcourses)
-- [The Frontend Career Path](https://scrimba.com/learn/frontend)
-- [Become a Scrimba Pro member](https://scrimba.com/pricing)
-
-Happy Coding!
+Meme templates are provided by the public Imgflip API. The app does not upload or
+save captions; they are rendered in the browser.

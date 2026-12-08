@@ -1,5 +1,6 @@
 {
-  "name": "project",
+  "name": "meme-generator",
+  "description": "A React app for creating captioned memes from Imgflip templates.",
   "dependencies": {
     "react": "17.0.2",
     "react-dom": "17.0.2"
